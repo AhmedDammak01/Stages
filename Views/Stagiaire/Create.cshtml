@@ -1,0 +1,76 @@
+﻿@model EXAMMM.Models.Stagiaire
+@{
+    ViewData["Title"] = "Nouveau Stagiaire";
+}
+
+<link href="~/css/crud.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="crud-form-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="crud-title mb-0">@ViewData["Title"]</h2>
+                    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Retour
+                    </a>
+                </div>
+
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger alert-crud mb-4"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Nom" class="form-label-crud"></label>
+                            <input asp-for="Nom" class="form-control form-input-sm" />
+                            <span asp-validation-for="Nom" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Prenom" class="form-label-crud"></label>
+                            <input asp-for="Prenom" class="form-control form-input-sm" />
+                            <span asp-validation-for="Prenom" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label-crud"></label>
+                            <input asp-for="Email" class="form-control form-input-sm" type="email" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Telephone" class="form-label-crud"></label>
+                            <input asp-for="Telephone" class="form-control form-input-sm" type="tel" />
+                            <span asp-validation-for="Telephone" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="DateNaissance" class="form-label-crud"></label>
+                            <input asp-for="DateNaissance" class="form-control form-input-sm" type="date" />
+                            <span asp-validation-for="DateNaissance" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Universite" class="form-label-crud"></label>
+                            <input asp-for="Universite" class="form-control form-input-sm" />
+                            <span asp-validation-for="Universite" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary-crud">
+                            <i class="fas fa-save me-2"></i>Enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

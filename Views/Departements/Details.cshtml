@@ -1,0 +1,28 @@
+﻿@model EXAMMM.Models.Departement
+@{
+    ViewData["Title"] = "Détails du Département";
+}
+
+<div class="crud-container">
+    <div class="crud-header">
+        <h1 class="crud-title">@ViewData["Title"]</h1>
+        
+    </div>
+
+    <div class="crud-form-card">
+        <dl class="row">
+            <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Nom_Dep)</dt>
+            <dd class="col-sm-10">@Html.DisplayFor(model => model.Nom_Dep)</dd>
+
+            <dt class="col-sm-2">@Html.DisplayNameFor(model => model.ChefDepartement)</dt>
+            <dd class="col-sm-10">@Html.DisplayFor(model => model.ChefDepartement)</dd>
+        </dl>
+
+        <div class="action-btns mt-4">
+            
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-list me-2"></i> Liste des Départements
+            </a>
+        </div>
+    </div>
+</div>

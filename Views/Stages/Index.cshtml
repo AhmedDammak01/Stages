@@ -1,0 +1,75 @@
+﻿@model IEnumerable<EXAMMM.Models.Stage>
+
+@{
+    ViewData["Title"] = "Gestion des Stages";
+}
+
+<link href="~/css/crud.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+<div class="container crud-container">
+    <div class="crud-header">
+        <h1 class="crud-title">@ViewData["Title"]</h1>
+        <a asp-action="Create" class="btn btn-success crud-btn">
+            <i class="fas fa-plus me-2"></i>Nouveau Stage
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-crud">
+            @TempData["Success"]
+        </div>
+    }
+
+    <table class="crud-table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.SujetStage)</th>
+                <th>@Html.DisplayNameFor(model => model.Stagiaire)</th>
+                <th>@Html.DisplayNameFor(model => model.Encadrant)</th>
+                <th>@Html.DisplayNameFor(model => model.DateDebut)</th>
+                <th>@Html.DisplayNameFor(model => model.DateFin)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.SujetStage.Titre)</td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Stagiaire.Nom)
+                        @Html.DisplayFor(modelItem => item.Stagiaire.Prenom)
+                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.Encadrant.Nom)</td>
+                    <td>@item.DateDebut.ToString("dd/MM/yyyy")</td>
+                    <td>@item.DateFin.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <div class="action-btns">
+                            <a asp-action="Edit" asp-route-id="@item.Id"
+                               class="btn btn-primary-crud crud-btn btn-sm-crud"
+                               title="Modifier">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.Id"
+                               class="btn btn-info-crud crud-btn btn-sm-crud"
+                               title="Détails">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <form asp-action="Delete" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit"
+                                        class="btn btn-danger-crud crud-btn btn-sm-crud"
+                                        title="Supprimer"
+                                        onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce stage ?');">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

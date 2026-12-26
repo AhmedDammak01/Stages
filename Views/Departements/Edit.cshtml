@@ -1,0 +1,55 @@
+﻿@model EXAMMM.Models.Departement
+
+@{
+    ViewData["Title"] = "Modifier le Département";
+}
+
+<link href="~/css/crud.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="crud-form-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="crud-title mb-0">@ViewData["Title"]</h2>
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Retour
+                    </a>
+                </div>
+
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger alert-crud mb-4"></div>
+                    <input type="hidden" asp-for="Id_Dep" />
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Nom_Dep" class="form-label-crud"></label>
+                        <input asp-for="Nom_Dep" class="form-control form-input-crud" />
+                        <span asp-validation-for="Nom_Dep" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="ChefDepartement" class="form-label-crud"></label>
+                        <input asp-for="ChefDepartement" class="form-control form-input-crud" />
+                        <span asp-validation-for="ChefDepartement" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="submit" class="btn btn-primary-crud">
+                            <i class="fas fa-save me-2"></i>Enregistrer
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            Annuler
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,33 @@
+﻿@model EXAMMM.Models.SujetStage
+@{
+    ViewData["Title"] = "Détails du Sujet";
+}
+
+<div class="crud-container">
+    <div class="crud-header">
+        <h1 class="crud-title">@ViewData["Title"]</h1>
+    </div>
+
+    <div class="crud-form-card">
+        <dl class="row details-list">
+            <dt class="col-md-3">@Html.DisplayNameFor(model => model.Titre)</dt>
+            <dd class="col-md-9">@Html.DisplayFor(model => model.Titre)</dd>
+
+            <dt class="col-md-3">@Html.DisplayNameFor(model => model.Description)</dt>
+            <dd class="col-md-9">@Html.DisplayFor(model => model.Description)</dd>
+
+            <dt class="col-md-3">@Html.DisplayNameFor(model => model.Technologies)</dt>
+            <dd class="col-md-9">@Html.DisplayFor(model => model.Technologies)</dd>
+
+            <dt class="col-md-3">@Html.DisplayNameFor(model => model.Departement)</dt>
+            <dd class="col-md-9">@Html.DisplayFor(model => model.Departement.Nom_Dep)</dd>
+        </dl>
+
+        <div class="action-btns mt-4">
+           
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-list"></i> Retour à la liste
+            </a>
+        </div>
+    </div>
+</div>

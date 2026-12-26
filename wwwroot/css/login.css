@@ -1,0 +1,96 @@
+﻿:root {
+    --primary-color: #1f2937; /* Couleur principale gris foncé */
+    --secondary-color: #374151; /* Variante plus claire */
+    --light-border: #e5e7eb; /* Couleur de bordure claire */
+}
+
+body {
+    background-image: url('https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    color: var(--primary-color);
+}
+
+.login-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--light-border);
+    max-width: 450px;
+    width: 100%;
+    padding: 2rem;
+}
+
+.login-title {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.form-input {
+    border-radius: 8px;
+    border: 1px solid var(--light-border);
+    padding: 12px;
+    font-size: 1rem;
+    color: var(--primary-color);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.login-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 8px;
+    font-weight: 500;
+    border: none;
+    transition: background-color 0.2s;
+    width: 100%;
+    padding: 0.6rem 0;
+    cursor: pointer;
+}
+
+    .login-btn:hover {
+        background-color: var(--secondary-color);
+    }
+
+.signup-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+    display: inline-block;
+    margin-top: 1rem;
+    text-align: center;
+    width: 100%;
+}
+
+    .signup-link:hover {
+        color: var(--secondary-color);
+        text-decoration: underline;
+    }
+
+.form-floating label,
+label {
+    color: var(--primary-color);
+    opacity: 0.8;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #842029;
+    padding: 0.75rem 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    border: 1px solid #f5c2c7;
+}

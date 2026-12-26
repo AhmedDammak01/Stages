@@ -1,0 +1,51 @@
+﻿@model EXAMMM.Models.Departement
+
+@{
+    ViewData["Title"] = "Nouveau Département";
+}
+
+<link href="~/css/crud.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="crud-form-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="crud-title mb-0">@ViewData["Title"]</h2>
+                    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Retour
+                    </a>
+                </div>
+
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger alert-crud mb-4"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Nom_Dep" class="form-label-crud"></label>
+                        <input asp-for="Nom_Dep" class="form-control form-input-sm" />
+                        <span asp-validation-for="Nom_Dep" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ChefDepartement" class="form-label-crud"></label>
+                        <input asp-for="ChefDepartement" class="form-control form-input-sm" />
+                        <span asp-validation-for="ChefDepartement" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary-crud">
+                            <i class="fas fa-save me-2"></i>Enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

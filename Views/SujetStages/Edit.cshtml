@@ -1,0 +1,71 @@
+﻿@model EXAMMM.Models.SujetStage
+
+@{
+    ViewData["Title"] = "Modifier le Sujet";
+}
+
+<link href="~/css/crud.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="crud-form-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="crud-title mb-0">@ViewData["Title"]</h2>
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Retour
+                    </a>
+                </div>
+
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger alert-crud mb-4"></div>
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label asp-for="Titre" class="form-label-crud"></label>
+                            <input asp-for="Titre" class="form-control form-input-sm" />
+                            <span asp-validation-for="Titre" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label asp-for="Description" class="form-label-crud"></label>
+                            <textarea asp-for="Description" class="form-control form-input-sm" rows="4"></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label asp-for="Technologies" class="form-label-crud"></label>
+                            <input asp-for="Technologies" class="form-control form-input-sm" />
+                            <span asp-validation-for="Technologies" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label asp-for="DepartementId" class="form-label-crud"></label>
+                            <select asp-for="DepartementId" class="form-control form-input-sm" asp-items="ViewBag.DepartementId">
+                                <option value="">-- Sélectionnez un département --</option>
+                            </select>
+                            <span asp-validation-for="DepartementId" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <button type="submit" class="btn btn-primary-crud me-md-2">
+                            <i class="fas fa-save me-2"></i>Enregistrer
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-2"></i>Annuler
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,68 @@
+﻿@model IEnumerable<EXAMMM.Models.Stagiaire>
+@{
+    ViewData["Title"] = "Gestion des Stagiaires";
+}
+
+<link href="~/css/crud.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+<div class="container crud-container">
+    <div class="crud-header">
+        <h1 class="crud-title">@ViewData["Title"]</h1>
+        <a asp-action="Create" class="btn btn-success crud-btn">
+            <i class="fas fa-plus me-2"></i>Nouveau Stagiaire
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-crud">
+            @TempData["Success"]
+        </div>
+    }
+
+    <table class="crud-table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Nom)</th>
+                <th>@Html.DisplayNameFor(model => model.Prenom)</th>
+                <th>@Html.DisplayNameFor(model => model.Email)</th>
+                <th>@Html.DisplayNameFor(model => model.Telephone)</th>
+                <th>@Html.DisplayNameFor(model => model.DateNaissance)</th>
+                <th>@Html.DisplayNameFor(model => model.Universite)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Nom)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Prenom)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Telephone)</td>
+                    <td>@item.DateNaissance.ToString("dd/MM/yyyy")</td>
+                    <td>@Html.DisplayFor(modelItem => item.Universite)</td>
+                    <td>
+                        <div class="action-btns">
+                            <a asp-action="Edit" asp-route-id="@item.Id" 
+                               class="btn btn-primary-crud crud-btn btn-sm-crud"
+                               title="Modifier">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <form asp-action="Delete" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" 
+                                        class="btn btn-danger-crud crud-btn btn-sm-crud"
+                                        title="Supprimer"
+                                        onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce stagiaire ?');">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
